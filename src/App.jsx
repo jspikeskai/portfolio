@@ -10,13 +10,13 @@ import { useState } from "react";
    it is rendered as a circle). Links open in a new tab, except email.
 ---------------------------------------------------------------------------- */
 const PROFILE = {
-  name: "Jonathan Doe",
+  name: "Jonathan Spikes",
   headline: "Backend & Embedded Systems Engineer",
   photoUrl:
     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
-  github: "https://github.com/yourhandle",
-  linkedin: "https://linkedin.com/in/yourhandle",
-  email: "you@example.com",
+  github: "https://github.com/jspikeskai",
+  linkedin: "https://www.linkedin.com/in/jonathan-spikes-632089327/",
+  email: "jspikeskai06@gmail.com",
 };
 
 /* ----------------------------------------------------------------------------
@@ -26,31 +26,11 @@ const PROFILE = {
 const SKILLS = [
   {
     category: "Languages",
-    items: ["Rust", "Go", "Python", "C/C++", "TypeScript", "SQL"],
+    items: ["Rust", "Go", "C++", "Python", "Luau"],
   },
   {
-    category: "Backend & Cloud",
-    items: [
-      "AWS (EC2, Lambda, S3)",
-      "Docker",
-      "Kubernetes",
-      "PostgreSQL",
-      "Redis",
-      "gRPC",
-      "Terraform",
-      "CI/CD (GitHub Actions)",
-    ],
-  },
-  {
-    category: "Embedded & Systems",
-    items: [
-      "ESP32 / STM32",
-      "FreeRTOS",
-      "MQTT",
-      "I2C / SPI / UART",
-      "Linux Kernel Modules",
-      "PCB Bring-up",
-    ],
+    category: "Tools & Platforms",
+    items: ["Docker", "MySQL", "Linux"],
   },
 ];
 
@@ -64,6 +44,8 @@ const SKILLS = [
    Fields:
      title       — project name (string)
      timeline    — free-form date range shown next to the title (string)
+     link        — optional URL; if present, the project title becomes a link
+                   (string, or omit the line entirely)
      description — bullet points; lead with technical challenges, metrics,
                    or architecture decisions (array of strings)
      stack       — visual tags; clicking one filters the project list.
@@ -72,44 +54,15 @@ const SKILLS = [
 ---------------------------------------------------------------------------- */
 const PROJECTS = [
   {
-    title: "Fleet Telemetry Pipeline",
-    timeline: "Jan 2026 – Present",
+    title: "ShelfQL",
+    timeline: "Feb 2026 – Present",
+    link: "https://github.com/jspikeskai/ShelfQL",
     description: [
-      "Designed an ingestion pipeline handling 40k sensor messages/sec from 2,000+ field devices using MQTT and a Rust stream processor.",
-      "Cut p99 ingestion latency from 800ms to 45ms by replacing a queue-per-device model with sharded consumer groups.",
-      "Deployed on Kubernetes with horizontal autoscaling; infrastructure fully defined in Terraform.",
+      "Built a containerized CLI engine for managing high-volume library inventories, with a Go-based logic core and MySQL persistence.",
+      "Containerized the application and database with Docker for reproducible development and deployment environments.",
+      "Structured the codebase into separate application, database configuration, and deployment layers so each can evolve independently.",
     ],
-    stack: ["Rust", "Kubernetes", "MQTT", "Terraform", "PostgreSQL"],
-  },
-  {
-    title: "ESP32 Environmental Sensor Mesh",
-    timeline: "Aug 2025 – Dec 2025",
-    description: [
-      "Built a 30-node ESP-NOW mesh network for greenhouse monitoring with self-healing routing and OTA firmware updates.",
-      "Achieved 14-month projected battery life by profiling and eliminating wake-cycle overhead (deep sleep current: 11µA).",
-      "Wrote a FreeRTOS-based sensor driver layer with unified I2C/SPI abstraction, reused across 4 sensor models.",
-    ],
-    stack: ["ESP32", "C/C++", "FreeRTOS", "MQTT"],
-  },
-  {
-    title: "gRPC API Gateway & Auth Service",
-    timeline: "Mar 2025 – Jul 2025",
-    description: [
-      "Implemented a Go gateway translating REST to internal gRPC services with JWT rotation and per-route rate limiting.",
-      "Sustained 12k req/sec on a single node in load tests; connection pooling reduced downstream socket churn by 90%.",
-      "Containerized with multi-stage Docker builds (final image: 14MB) and wired into GitHub Actions CI/CD.",
-    ],
-    stack: ["Go", "gRPC", "Docker", "Redis"],
-  },
-  {
-    title: "Serverless Image Processing Backend",
-    timeline: "Oct 2024 – Feb 2025",
-    description: [
-      "Architected an event-driven pipeline on AWS Lambda + S3 processing 500k images/day with automatic retry and DLQ handling.",
-      "Reduced per-image cost by 60% by right-sizing Lambda memory using profiling data across three image size classes.",
-      "Exposed processing status via a Python FastAPI service backed by DynamoDB streams.",
-    ],
-    stack: ["Python", "AWS", "Docker", "Terraform"],
+    stack: ["Go", "MySQL", "Docker"],
   },
 ];
 
@@ -232,7 +185,20 @@ function ProjectCard({ project, activeTag, onTagClick }) {
   return (
     <article className="rounded-xl border border-slate-800 bg-slate-900/40 p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-lg font-semibold text-slate-100">{project.title}</h3>
+        <h3 className="text-lg font-semibold text-slate-100">
+          {project.link ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-sky-300"
+            >
+              {project.title}
+            </a>
+          ) : (
+            project.title
+          )}
+        </h3>
         <p className="text-sm tabular-nums text-slate-500">{project.timeline}</p>
       </div>
       <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-slate-600">
