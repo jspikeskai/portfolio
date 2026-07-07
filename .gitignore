@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+README.md
+
+# Editor directories
+.vscode/*
+!.vscode/extensions.json
+.idea

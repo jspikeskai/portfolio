@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Smooth-but-subtle: no heavy animations, just gentle color transitions on tags. */
+html {
+  scroll-behavior: smooth;
+}
